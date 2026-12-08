@@ -39,7 +39,16 @@ def verify_token(credentials: Optional[HTTPAuthorizationCredentials] = Security(
     return credentials.credentials
 
 
+@app.get("/", include_in_schema=False)
+def root():
+    return {
+        "service": "MaryP's Cheesecake API (MPC)",
+        "status": "running",
+        "docs": "/docs"
+    }
+
 # --- Модели данных ---
+
 
 class Flavor(str, Enum):
     classic = "classic"
